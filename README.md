@@ -4,6 +4,8 @@ My personal site. Plain HTML, hosted on GitHub Pages.
 
 - `index.html`: zipline hero, intro and the Writing list (edit the `posts` array near the bottom to add an entry)
 - `posts/`: one HTML file per post. `posts/zipline.html` is an unlisted example to copy from.
+- `404.html`: shown by GitHub Pages for any missing page.
+- `sw.js`: removes the offline service worker the old Gatsby site installed in visitors' browsers. Leave it in place.
 
 ## Style guide
 
