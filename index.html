@@ -15,6 +15,8 @@
   --text:#2A2B33;    /* Summit rock */
   --accent:#4A5E80;  /* Dusk blue */
   --clay:#E5967A;    /* Clay, used sparingly */
+  --muted:#2A2B33B3; /* Summit rock at 70%, secondary text */
+  --rule:#2A2B3326;  /* Summit rock at 15%, dividers */
   color-scheme:light;
 }
 *{box-sizing:border-box;min-width:0}
@@ -47,13 +49,13 @@ a:hover{color:var(--clay)}
 #links a{font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
 #writing{max-width:680px;margin:0 auto;padding:0 24px 160px}
 #writing h2{font-size:17px;font-weight:700;margin:0 0 20px}
-#posts{list-style:none;margin:0;padding:0;border-top:1px solid #dcdfe6}
-#posts li{border-bottom:1px solid #dcdfe6}
+#posts{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+#posts li{border-bottom:1px solid var(--rule)}
 #posts a{display:block;padding:18px 0;text-decoration:none;color:var(--text)}
 #posts strong{display:block;font-weight:500}
 #posts strong{transition:color .15s}
 #posts a:hover strong{color:var(--clay)}
-#posts span{font-size:15px;color:#6b6f7c}
+#posts span{font-size:15px;color:var(--muted)}
 </style>
 <section id="intro">
   <p>Hi. It's Brian.</p>

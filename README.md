@@ -19,7 +19,7 @@ Keep it simple: one column, plain text, no decoration that doesn't earn its plac
 | `--accent` Dusk blue | `#4A5E80` | Links, sky in the hero |
 | `--clay` Clay | `#E5967A` | Sparingly: link hover, pull-quote rule, the sun |
 
-Secondary text (dates, captions, notes) is `#6b6f7c`. Dividers are `#dcdfe6`.
+Only these five colours. Other shades are a palette colour at reduced opacity: secondary text (dates, captions, notes) is `--muted`, Summit rock at 70% (`#2A2B33B3`); dividers are `--rule`, Summit rock at 15% (`#2A2B3326`).
 
 **Type**
 
