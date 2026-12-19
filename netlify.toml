@@ -1,9 +1,4 @@
-[functions]
-  directory = "netlify/functions"
-  # Include HTML files in function bundle
-  included_files = ["netlify/functions/html/*.html"]
-
-[[redirects]]
-  from = "/secret/*"
-  to = "/secret"
-  status = 200
+# Plain static site: no build step, serve the repo root.
+[build]
+  publish = "."
+  command = "echo 'No build needed'"

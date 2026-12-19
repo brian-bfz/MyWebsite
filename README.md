@@ -1,5 +1,6 @@
-Codebase for my personal website, [bfzhao.com.](https://www.bfzhao.com/pages/about/)
+# bfzhao.com
 
-Based on Lumen, a Gatsby starter.
+Brian Zhao's personal site. Plain HTML, no build step.
 
-Added the functionality to toggle between versions of the same page.
+- `index.html`: zipline hero, intro and the Writing list (edit the `posts` array near the bottom to add an entry)
+- `posts/`: one HTML file per post. `posts/zipline.html` is an unlisted example to copy from.
