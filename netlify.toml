@@ -1,4 +1,0 @@
-# Plain static site: no build step, serve the repo root.
-[build]
-  publish = "."
-  command = "echo 'No build needed'"

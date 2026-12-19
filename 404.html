@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 Page Not Found · Brian Zhao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF7F2;      /* Snowfield */
+  --surface:#EDF0F5; /* Cloud sea */
+  --text:#2A2B33;    /* Summit rock */
+  --accent:#4A5E80;  /* Dusk blue */
+  --clay:#E5967A;    /* Clay, used sparingly */
+  --muted:#2A2B33B3; /* Summit rock at 70%, secondary text */
+  --rule:#2A2B3326;  /* Summit rock at 15%, dividers */
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--accent);color:var(--bg);font:17px/1.6 Manrope,system-ui,sans-serif;overflow:hidden}
+a{color:var(--bg);transition:color .15s}
+a:hover{color:var(--clay)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Static hero: the home page's scene at the top of the cable, without the cable */
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+/* Served from any path, so links are root-relative */
+#top,main{position:relative;max-width:680px;margin:0 auto;padding:32px 24px 0}
+#top a{font-size:15px;font-weight:500;text-decoration:none}
+main{padding-top:clamp(40px,10vh,120px)}
+main h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0;font-weight:700}
+</style>
+</head>
+<body>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<nav id="top"><a href="/">← Home</a></nav>
+<main><h1>404 Page Not Found</h1></main>
+
+<script>
+{
+  const canvas = document.getElementById('scene');
+  const ctx = canvas.getContext('2d');
+
+  // Palette helpers
+  const hex = s => [1,3,5].map(i => parseInt(s.slice(i, i + 2), 16));
+  const P = {bg:hex('#FAF7F2'), surface:hex('#EDF0F5'), text:hex('#2A2B33'), accent:hex('#4A5E80'), clay:hex('#E5967A')};
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+
+  // Same seed as the home page, so the ridges match
+  let seed = 11;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  // Mountain layers: far to near. z = depth, hi = peak height, col = flat fill
+  const layers = [
+    {z:5200, hi:950,  col:mix(P.clay, P.bg, 0.62)},
+    {z:3600, hi:700,  col:mix(P.clay, P.accent, 0.35)},
+    {z:2500, hi:560,  col:mix(P.accent, P.clay, 0.2)},
+    {z:1700, hi:260,  col:P.accent},
+    {z:1300, hi:90,   col:mix(P.accent, P.text, 0.45)},
+  ].map(L => {
+    const pts = [], w = L.z * 3;
+    for (let x = -w; x <= w; x += L.z * (0.06 + rand() * 0.1)) {
+      pts.push([x, L.hi * (0.35 + rand() * 0.65)]);
+    }
+    return {...L, pts};
+  });
+
+  // Camera fixed where the ride starts on the home page
+  const camY = 286, camZ = 24;
+
+  const draw = () => {
+    const d = Math.min(devicePixelRatio, 2);
+    const W = canvas.clientWidth, H = canvas.clientHeight;
+    canvas.width = W * d; canvas.height = H * d;
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    const f = Math.max(W, H) * 0.75;
+    const cx = W / 2, cy = H * 0.44;
+    const X = (x, z) => cx + f * x / (z - camZ);
+    const Y = (y, z) => cy - f * (y - camY) / (z - camZ);
+
+    // Sky: dusk blue at the top, warming to clay and snow at the horizon
+    const sky = ctx.createLinearGradient(0, 0, 0, cy);
+    sky.addColorStop(0, rgb(P.accent));
+    sky.addColorStop(0.6, rgb(mix(P.clay, P.accent, 0.15)));
+    sky.addColorStop(1, rgb(mix(P.clay, P.bg, 0.6)));
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+
+    // Sun
+    const sunX = cx + W * 0.2, sunY = cy - H * 0.3, sunR = Math.min(W, H) * 0.06;
+    ctx.fillStyle = rgb(mix(P.clay, P.bg, 0.55));
+    ctx.beginPath(); ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2); ctx.fill();
+
+    // Ridges, far to near, each with a band of cloud sea at its foot
+    layers.forEach((L, i) => {
+      ctx.fillStyle = rgb(L.col);
+      ctx.beginPath();
+      ctx.moveTo(X(L.pts[0][0], L.z), H * 3);
+      L.pts.forEach(([x, y]) => ctx.lineTo(X(x, L.z), Y(y, L.z)));
+      ctx.lineTo(X(L.pts[L.pts.length - 1][0], L.z), H * 3);
+      ctx.fill();
+      if (i < layers.length - 1) {
+        const top = Y(L.hi * 0.32, L.z), bot = Y(-40, L.z);
+        const g = ctx.createLinearGradient(0, top, 0, bot);
+        g.addColorStop(0, rgb(P.surface, 0)); g.addColorStop(1, rgb(P.surface, 0.55));
+        ctx.fillStyle = g;
+        ctx.fillRect(0, top, W, H * 3);
+      }
+    });
+  };
+  new ResizeObserver(draw).observe(canvas);
+}
+</script>
+</body>
+</html>
