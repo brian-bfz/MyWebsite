@@ -168,9 +168,9 @@ a:hover{color:var(--clay)}
     ctx.fillStyle = sky;
     ctx.fillRect(-W, -H, W * 3, H * 3);
 
-    // Sun: fixed in the sky
-    const sunX = cx + W * 0.2, sunY = cy - H * 0.3, sunR = Math.min(W, H) * 0.06;
-    ctx.fillStyle = rgb(mix(P.clay, P.bg, 0.55));
+    // Sun: fixed in the sky, behind every ridge, low in the gap between two far peaks
+    const sunX = cx + f * 0.09, sunY = cy - f * 0.08, sunR = Math.min(W, H) * 0.06;
+    ctx.fillStyle = rgb(mix(P.clay, P.bg, 0.9));
     ctx.beginPath(); ctx.arc(sunX, sunY, sunR, 0, Math.PI * 2); ctx.fill();
 
     // Ridges, far to near, each with a band of cloud sea at its foot
